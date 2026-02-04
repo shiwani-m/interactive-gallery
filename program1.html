@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Interacting with the DOM</title>
+    <style>
+        /* CSS Styling */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            padding: 20px;
+        }
+
+        #image-container {
+            width: 588px;
+            height: 325px;
+            border: 5px solid black;
+            margin: 20px auto;
+            background-color: #8e68ff; /* The purple box from your image */
+            background-image: url('');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #FFFFFF;
+            font-size: 1.5rem;
+            text-align: center;
+            transition: background-image 0.3s ease;
+        }
+
+        .thumbnails {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 50px;
+        }
+
+        .preview {
+            width: 150px;
+            height: 150px;
+            border: 5px solid black;
+            cursor: pointer;
+            object-fit: cover;
+            transition: transform 0.2s;
+        }
+
+        .preview:hover {
+            transform: scale(1.05);
+            border-color: #ffcb05; /* Michigan Yellow accent */
+        }
+    </style>
+</head>
+<body>
+
+    <div id="image-container">
+        Hover over an image below.
+    </div>
+
+    <div class="thumbnails">
+        <img class="preview" 
+             alt="Puppy in a Bandana" 
+             src="https://placedog.net/400/400?id=1" 
+             onmouseover="upDate(this)" 
+             onmouseout="unDo()">
+
+        <img class="preview" 
+             alt="Two Puppies Cuddling" 
+             src="https://placedog.net/400/400?id=2" 
+             onmouseover="upDate(this)" 
+             onmouseout="unDo()">
+
+        <img class="preview" 
+             alt="Happy Puppy Face" 
+             src="https://placedog.net/400/400?id=3" 
+             onmouseover="upDate(this)" 
+             onmouseout="unDo()">
+    </div>
+
+    <script>
+        /* JavaScript Logic */
+        function upDate(previewPic) {
+            const container = document.getElementById("image-container");
+            
+            // 1. Change the text to the alt text of the hovered image
+            container.innerHTML = previewPic.alt;
+            
+            // 2. Change the background image to the source of the hovered image
+            container.style.backgroundImage = "url('" + previewPic.src + "')";
+        }
+
+        function unDo() {
+            const container = document.getElementById("image-container");
+            
+            // 1. Reset the text back to original
+            container.innerHTML = "Hover over an image below.";
+            
+            // 2. Reset the background image back to nothing (purple background shows again)
+            container.style.backgroundImage = "url('')";
+        }
+    </script>
+
+</body>
+</html>
